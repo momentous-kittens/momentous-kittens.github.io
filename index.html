@@ -16,6 +16,9 @@
     font-size: 16px;
     padding: 10px;
   }
+  section.final button {
+    background: rgb(60 60 60);
+  }
   h2 {
     margin: 0;
   }
@@ -28,6 +31,31 @@
   }
   section.active {
     display: flex;
+  }
+
+  /* Confetti splatter emoji styles */
+  .splat-emoji {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    will-change: transform, opacity;
+    font-size: 28px;
+    opacity: 1;
+    animation: splat var(--dur, 1200ms) cubic-bezier(.2,.8,.2,1) forwards;
+    z-index: 9999;
+  }
+
+  @keyframes splat {
+    0% {
+      transform: translate(-50%, -50%) translate(0, 0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) translate(var(--tx, 0px), var(--ty, -300px)) rotate(var(--rot, 360deg));
+      opacity: 0;
+    }
   }
 </style>
 
@@ -113,22 +141,63 @@
     </button>
   </section>
 
-  <section>
+  <section class="final">
     <h2>
       We're going to Japan 🎉
     </h2>
     <img src="900.jpeg">
+    <button>
+      Start over
+    </button>
   </section>
 
 </body>
 
 <script>
+  function triggerSplat(count) {
+    const body = document.body;
+    const w = Math.max(window.innerWidth, 800);
+    const h = Math.max(window.innerHeight, 600);
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('span');
+      el.className = 'splat-emoji';
+      el.textContent = '🎉';
+
+      // random direction and distance
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 120 + Math.random() * Math.max(w, h) * 0.6;
+      const tx = Math.round(Math.cos(angle) * distance) + 'px';
+      const ty = Math.round(Math.sin(angle) * distance) + 'px';
+      const rot = Math.round((Math.random() * 720 - 360)) + 'deg';
+      const dur = 800 + Math.random() * 1200;
+
+      el.style.setProperty('--tx', tx);
+      el.style.setProperty('--ty', ty);
+      el.style.setProperty('--rot', rot);
+      el.style.setProperty('--dur', dur + 'ms');
+
+      // give a small randomized start offset near center
+      el.style.left = (50 + (Math.random() * 24 - 12)) + '%';
+      el.style.top = (45 + (Math.random() * 18 - 9)) + '%';
+
+      body.appendChild(el);
+      el.addEventListener('animationend', () => el.remove());
+    }
+  }
+
   document.querySelectorAll('button').forEach(btn => {
     btn.addEventListener('click', () => {
       const parentSection = btn.closest('section');
       const nextSection = parentSection.nextElementSibling;
       parentSection.classList.replace('active', 'inactive');
-      nextSection.classList.add('active');
+      if (parentSection.classList.contains('final')) {
+        document.querySelector('section:first-child').classList.replace('inactive', 'active');
+      } else {
+        nextSection.classList.add('active');
+        if (nextSection.classList.contains('final')) {
+          triggerSplat(100);
+        }
+      }
     });
   });
 </script>
