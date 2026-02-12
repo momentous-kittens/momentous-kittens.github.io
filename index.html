@@ -1,0 +1,134 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dear Mariia ❤️</title>
+
+<style>
+  body {
+    font-family: Arial;
+    padding-top: 20px;
+    text-align: center;
+  }
+  button {
+    background: rgb(26 115 231);
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 16px;
+    padding: 10px;
+  }
+  h2 {
+    margin: 0;
+  }
+  section {
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  section.active {
+    display: flex;
+  }
+</style>
+
+<body>
+
+  <section class="active">
+    <h2>
+      Dear Mariia ❤️
+    </h2>
+    <img src="100.jpeg">
+    <button>
+      Hello 🤍
+    </button>
+  </section>
+
+  <section>
+    <h2>
+      You have been nothing but the best girlfriend ever 🥰
+    </h2>
+    <img src="200.jpeg">
+    <button>
+      Thank you 🤍
+    </button>
+  </section>
+
+  <section>
+    <h2>
+      You are the best thing that happened to me ✨
+    </h2>
+    <img src="300.jpeg">
+    <button>
+      Woooow 🥰
+    </button>
+  </section>
+
+  <section>
+    <h2>
+      And I am excited to spend many more years with you 💝
+    </h2>
+    <img src="400.jpeg">
+    <button>
+      What is going on 🤔
+    </button>
+  </section>
+
+  <section>
+    <h2>
+      It's already been one year since our last Valentine's…
+    </h2>
+    <img src="500.jpeg">
+    <button>
+      Ohhh 🙈
+    </button>
+  </section>
+
+  <section>
+    <h2>
+      I can't imagine Valentine's Day without you 😭
+    </h2>
+    <img src="600.jpeg">
+    <button>
+      Me neither 😩
+    </button>
+  </section>
+
+  <section>
+    <h2>
+      So will you be my Valentine again in 2026? 😌
+    </h2>
+    <img src="700.jpeg">
+    <button>
+      Omggg
+    </button>
+  </section>
+
+  <section>
+    <h2>
+      Pleaseeeee
+    </h2>
+    <img src="800.jpeg">
+    <button>
+      Yesss 😆
+    </button>
+  </section>
+
+  <section>
+    <h2>
+      We're going to Japan 🎉
+    </h2>
+    <img src="900.jpeg">
+  </section>
+
+</body>
+
+<script>
+  document.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const parentSection = btn.closest('section');
+      const nextSection = parentSection.nextElementSibling;
+      parentSection.classList.replace('active', 'inactive');
+      nextSection.classList.add('active');
+    });
+  });
+</script>
